@@ -30,11 +30,11 @@ const Login = () => {
 
       const result = await res.json();
 
-      if (result.status === 200) {
+      if (res.status === 200) {
         const loginInfo = {
           token: result.token,
-          id: result.id,
-          name: result.name,
+          id: result.user.id,
+          name: result.user.name,
         };
         login(loginInfo);
         navigate("/account");
