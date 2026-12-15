@@ -1,10 +1,12 @@
+import { safeGetJson } from "../../utils/storage";
+
 export const apiUrl = import.meta.env.VITE_API_URL;
 export const adminToken = () => {
-  const adminInfo = JSON.parse(localStorage.getItem("adminInfo"));
+  const adminInfo = safeGetJson("adminInfo");
   return adminInfo ? adminInfo.token : "";
 };
 export const userToken = () => {
-  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+  const userInfo = safeGetJson("userInfo");
   return userInfo ? userInfo.token : "";
 };
 
