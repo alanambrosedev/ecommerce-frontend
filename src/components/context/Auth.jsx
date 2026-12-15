@@ -1,19 +1,18 @@
 import { createContext, useState } from "react";
-import { safeGetJson } from "../../utils/storage";
+import { removeStorage, safeGetJson, safeSetJson } from "../../utils/storage";
 
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const userInfo = localStorage.getItem("userInfo");
   const [user, setUser] = useState(() => safeGetJson("userInfo"));
 
   const login = (user) => {
-    localStorage.setItem("userInfo", JSON.stringify(user));
+    safeSetJson("userInfo", user);
     setUser(user);
   };
 
   const logout = () => {
-    localStorage.removeItem("userInfo");
+    removeStorage("userInfo");
     setUser(null);
   };
 
